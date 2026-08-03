@@ -5,7 +5,7 @@ export function formatCurrencyMask(value: string): string {
     return ''
   }
 
-  const number = Number(digits) / 100
+  const number = parseInt(digits, 10) / 100
 
   if (isNaN(number)) {
     return ''
