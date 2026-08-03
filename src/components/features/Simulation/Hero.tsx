@@ -9,7 +9,7 @@ export function SimulationHero() {
         </h1>
         <img
           src={PiggyBankImage}
-          alt=""
+          alt="PiggyBankImage"
           aria-hidden="true"
           className="h-16 w-16 sm:-mt-2 sm:-ml-3"
         />
