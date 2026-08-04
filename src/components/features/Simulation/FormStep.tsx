@@ -1,4 +1,5 @@
-import { ArrowLeft, ArrowRight, type LucideIcon } from 'lucide-react'
+import type { LucideIcon } from 'lucide-react'
+import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { type SyntheticEvent, useState } from 'react'
 
 import { Button } from '@/components/shared/Button'
@@ -60,7 +61,11 @@ export function FormStep({
           {...inputProps}
           value={inputValue}
           onChange={(e) =>
-            setInputValue(inputProps.prefix === 'R$' ? formatCurrencyMask(e.target.value) : e.target.value,)
+            setInputValue(
+              inputProps.prefix === 'R$'
+                ? formatCurrencyMask(e.target.value)
+                : e.target.value,
+            )
           }
         />
         <div className="flex flex-col gap-3 sm:flex-row sm:gap-6">
@@ -70,7 +75,6 @@ export function FormStep({
               onClick={onBack}
               variant="ghost"
               icon={ArrowLeft}
-              disabled={!inputValue}
               className="order-2 flex-1 justify-center rounded-xl py-3 sm:order-1"
             >
               Voltar

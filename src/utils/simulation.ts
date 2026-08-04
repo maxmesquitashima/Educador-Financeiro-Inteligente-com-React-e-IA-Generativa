@@ -8,3 +8,9 @@ export function calcMonthlySavings(data: SimulationFormData) {
     parseCurrency(data.debts)
   )
 }
+
+export function calcNeededMonthlySavings(data: SimulationFormData) {
+  const goalAmount = parseCurrency(data.goalAmount)
+  const deadline = parseInt(data.goalDeadline, 10) || 1
+  return goalAmount / deadline
+}

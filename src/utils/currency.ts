@@ -18,8 +18,12 @@ export function formatCurrencyMask(value: string): string {
 }
 
 export function parseCurrency(value: string): number {
-  return (
-    parseFloat(value.replace(/\./g, '').replace(',', '.').replace('R$', '')) ||
-    0
-  )
+  if (!value) return 0
+  const cleaned = value
+    .replace(/R\$/gi, '')
+    .replace(/\s/g, '')
+    .replace(/\./g, '')
+    .replace(',', '.')
+    .trim()
+  return parseFloat(cleaned) || 0
 }
